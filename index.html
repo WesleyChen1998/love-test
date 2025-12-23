@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>恋爱脑指数测试</title>
+  <meta name="description" content="10题测测你的恋爱脑指数（娱乐向）" />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#11182a;
+      --muted:#98a2b3;
+      --text:#e6eaf2;
+      --brand:#7c5cff;
+      --brand2:#23d5ab;
+      --danger:#ff5c7a;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:960px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft Yahei", Arial, "Noto Sans CJK SC", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 15%, rgba(35,213,171,.18), transparent 55%),
+        radial-gradient(800px 500px at 50% 90%, rgba(255,92,122,.12), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{width:min(var(--max), 100%);}
+
+    header{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .title{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    h1{margin:0; font-size:24px; letter-spacing:.5px}
+    .sub{margin:0; color:var(--muted); font-size:14px; line-height:1.5}
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      box-shadow:var(--shadow);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .pill b{font-weight:700}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .topbar{
+      padding:14px 16px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .progress{
+      flex:1;
+      height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--brand), var(--brand2));
+      border-radius:999px;
+      transition:width .35s ease;
+    }
+    .counter{
+      color:var(--muted);
+      font-size:13px;
+      min-width:92px;
+      text-align:right;
+    }
+    .content{padding:18px 16px;}
+    .qtitle{font-size:18px; margin:0 0 8px 0;}
+    .qdesc{margin:0 0 14px 0; color:var(--muted); font-size:13px; line-height:1.6}
+    .options{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .opt{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px 12px;
+      cursor:pointer;
+      transition:transform .08s ease, border-color .15s ease, background .15s ease;
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .opt:hover{transform:translateY(-1px); border-color:rgba(124,92,255,.35); background:rgba(124,92,255,.08)}
+    .radio{
+      width:18px; height:18px; border-radius:50%;
+      border:2px solid rgba(255,255,255,.25);
+      margin-top:2px;
+      flex:0 0 auto;
+      display:grid; place-items:center;
+    }
+    .radio::after{
+      content:"";
+      width:10px; height:10px;
+      border-radius:50%;
+      background:linear-gradient(90deg, var(--brand), var(--brand2));
+      transform:scale(0);
+      transition:transform .12s ease;
+    }
+    .opt.selected{border-color:rgba(35,213,171,.45); background:rgba(35,213,171,.08)}
+    .opt.selected .radio{border-color:rgba(35,213,171,.55)}
+    .opt.selected .radio::after{transform:scale(1)}
+    .opt .text{flex:1}
+    .opt .text .label{font-size:14px; line-height:1.5}
+    .opt .text .hint{font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      padding:14px 16px;
+      border-top:1px solid var(--border);
+      background:rgba(0,0,0,.15);
+      flex-wrap:wrap;
+    }
+    button{
+      appearance:none;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+      transition:transform .08s ease, border-color .15s ease, background .15s ease, opacity .15s ease;
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    button:hover{transform:translateY(-1px); border-color:rgba(124,92,255,.35); background:rgba(124,92,255,.10)}
+    button.primary{
+      border-color:rgba(124,92,255,.45);
+      background:linear-gradient(90deg, rgba(124,92,255,.30), rgba(35,213,171,.22));
+    }
+    button.danger{
+      border-color:rgba(255,92,122,.45);
+      background:rgba(255,92,122,.10);
+    }
+    button:disabled{opacity:.45; cursor:not-allowed; transform:none}
+    .small{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+      flex:1 1 280px;
+      margin:0;
+    }
+
+    /* result */
+    .resultBox{
+      display:grid;
+      gap:14px;
+    }
+    .scoreRow{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:stretch;
+    }
+    .scoreCard{
+      flex: 1 1 240px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      background:rgba(255,255,255,.03);
+    }
+    .bigScore{
+      font-size:42px;
+      font-weight:800;
+      margin:6px 0 4px;
+      letter-spacing:-.8px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .tips{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      background:rgba(255,255,255,.03);
+    }
+    .tips h3{margin:0 0 8px 0; font-size:14px}
+    .tips ul{margin:0; padding-left:18px; color:var(--muted); line-height:1.7}
+    .footerNote{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+    .linkRow{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(17,24,42,.92);
+      border:1px solid var(--border);
+      padding:10px 12px;
+      border-radius:999px;
+      box-shadow:var(--shadow);
+      color:var(--text);
+      font-size:13px;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-2px);}
+    a.inline{color:#b7a7ff; text-decoration:none}
+    a.inline:hover{text-decoration:underline}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>恋爱脑指数测试</h1>
+        <p class="sub">娱乐向小测：10题估算你的“恋爱脑”倾向（0-100）。不评判，只帮你更了解自己。</p>
+      </div>
+      <div class="pill" title="本测试不收集个人信息，数据只在你的浏览器里计算">
+        🔒 <span>本地计算</span> · <b>不上传</b>
+      </div>
+    </header>
+
+    <div class="card" id="app">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="toast" id="toast">已复制</div>
+  </div>
+
+<script>
+(() => {
+  // 计分说明：每题 0/1/2/3 分，最后换算到 0-100
+  // 分数越高：越容易“以关系为中心”，越容易被情绪/对方反馈牵动
+  const QUESTIONS = [
+    {
+      title: "对方消息回得慢，你通常会？",
+      desc: "看你对“回复速度”的敏感度。",
+      options: [
+        { label: "完全无所谓，忙就忙呗", hint:"情绪稳定，边界清晰", score: 0 },
+        { label: "会好奇，但会先做自己的事", hint:"轻微波动，可自我调节", score: 1 },
+        { label: "会忍不住反复看手机，开始猜测", hint:"容易被不确定性牵动", score: 2 },
+        { label: "会很焦虑，甚至想发一堆消息/质问", hint:"高敏+高投入", score: 3 }
+      ]
+    },
+    {
+      title: "在关系里，你更常做决策的依据是？",
+      desc: "理性权衡 vs 情绪驱动。",
+      options: [
+        { label: "价值观与长期匹配（目标、边界、节奏）", hint:"以长期为锚", score: 0 },
+        { label: "一半理性一半感觉", hint:"会平衡但有波动", score: 1 },
+        { label: "当下感觉最重要", hint:"情绪权重高", score: 2 },
+        { label: "只要TA需要/不想失去TA，我都可以", hint:"容易自我牺牲", score: 3 }
+      ]
+    },
+    {
+      title: "你是否会为了对方改变原本的计划？",
+      desc: "投入与自我优先级。",
+      options: [
+        { label: "基本不改，除非提前商量", hint:"强边界", score: 0 },
+        { label: "偶尔会改，但会评估成本", hint:"弹性边界", score: 1 },
+        { label: "经常改，觉得“在一起更重要”", hint:"关系优先", score: 2 },
+        { label: "随叫随到，计划为TA让路", hint:"过度迎合风险", score: 3 }
+      ]
+    },
+    {
+      title: "吵架后你更可能先做什么？",
+      desc: "冲突处理方式。",
+      options: [
+        { label: "冷静后沟通：事实-感受-需求-边界", hint:"成熟沟通", score: 0 },
+        { label: "会反思，但也希望对方先示好", hint:"互动型", score: 1 },
+        { label: "会很内耗，反复复盘自己哪里做错", hint:"自责倾向", score: 2 },
+        { label: "害怕失去，立刻道歉求和不问对错", hint:"依恋焦虑特征", score: 3 }
+      ]
+    },
+    {
+      title: "你会不会因为恋爱影响工作/学习/作息？",
+      desc: "生活结构是否被关系打散。",
+      options: [
+        { label: "几乎不影响，反而更稳定", hint:"结构感强", score: 0 },
+        { label: "偶尔影响，但能拉回来", hint:"可控波动", score: 1 },
+        { label: "经常影响：效率明显下降或失眠", hint:"被情绪占用", score: 2 },
+        { label: "严重影响：生活几乎围着TA转", hint:"高风险恋爱脑", score: 3 }
+      ]
+    },
+    {
+      title: "你对“公开关系/确定身份”的态度是？",
+      desc: "安全感来源：自洽 vs 外部确认。",
+      options: [
+        { label: "不急，重要的是相处质量", hint:"内在安全感", score: 0 },
+        { label: "希望顺其自然，但会沟通时间点", hint:"健康诉求", score: 1 },
+        { label: "会比较在意，想尽快确定", hint:"需要更多确认", score: 2 },
+        { label: "非常在意，不确定就很焦虑", hint:"外部确认依赖", score: 3 }
+      ]
+    },
+    {
+      title: "你对对方的社交/异性朋友更可能？",
+      desc: "信任与控制感。",
+      options: [
+        { label: "尊重对方社交，信任为主", hint:"低控制", score: 0 },
+        { label: "会在意，但能说清需求与边界", hint:"可沟通", score: 1 },
+        { label: "会暗暗介意，容易多想", hint:"不确定性敏感", score: 2 },
+        { label: "会想限制/查看/掌控", hint:"高控制/高焦虑", score: 3 }
+      ]
+    },
+    {
+      title: "你是否会把对方的情绪当成自己的责任？",
+      desc: "共情 vs 过度负责。",
+      options: [
+        { label: "不会，能共情但不代偿", hint:"界限清楚", score: 0 },
+        { label: "偶尔会，但会提醒自己", hint:"自我觉察", score: 1 },
+        { label: "经常会，担心TA不开心是我造成的", hint:"高责任感", score: 2 },
+        { label: "几乎总是：我必须让TA好起来", hint:"容易被消耗", score: 3 }
+      ]
+    },
+    {
+      title: "你会不会反复查看聊天记录/社媒蛛丝马迹？",
+      desc: "对确定性的渴望。",
+      options: [
+        { label: "几乎不会，没必要", hint:"低反刍", score: 0 },
+        { label: "偶尔会，但很快停下", hint:"轻度反刍", score: 1 },
+        { label: "会经常看，想找“证据”", hint:"中度反刍", score: 2 },
+        { label: "会沉迷式查找，越看越焦虑", hint:"高反刍", score: 3 }
+      ]
+    },
+    {
+      title: "当关系出现不确定（暧昧/忽冷忽热）时你会？",
+      desc: "面对不确定的策略。",
+      options: [
+        { label: "明确沟通/止损，保持自尊", hint:"主动掌舵", score: 0 },
+        { label: "给一点时间，但会设定期限", hint:"有策略的等待", score: 1 },
+        { label: "会持续投入，期待对方改变", hint:"高期待", score: 2 },
+        { label: "越不确定越上头，难以抽离", hint:"典型上头模式", score: 3 }
+      ]
+    }
+  ];
+
+  const LEVELS = [
+    {
+      min: 0, max: 24,
+      name: "清醒型（低恋爱脑）",
+      color: "linear-gradient(90deg, rgba(124,92,255,.35), rgba(35,213,171,.25))",
+      desc: "你更能把关系放在生活的一部分，而不是全部。自我边界相对清晰，面对不确定性更稳。",
+      tips: [
+        "继续保持“沟通 + 边界 + 自我生活结构”。",
+        "记得也给关系留出情感表达的空间，别太“理性防御”。",
+        "遇到好的人可以更大胆地投入一点点。"
+      ]
+    },
+    {
+      min: 25, max: 49,
+      name: "投入型（适度恋爱脑）",
+      color: "linear-gradient(90deg, rgba(124,92,255,.40), rgba(255,92,122,.22))",
+      desc: "你会在意对方反馈，也愿意为关系付出，但大多数时候还能拉回自己。",
+      tips: [
+        "设定“我不牺牲的三件事”（作息/工作/朋友等）。",
+        "当焦虑出现时，先做 10 分钟延迟再回复。",
+        "把需求说出来，而不是靠猜或试探。"
+      ]
+    },
+    {
+      min: 50, max: 74,
+      name: "上头型（偏高恋爱脑）",
+      color: "linear-gradient(90deg, rgba(255,92,122,.30), rgba(124,92,255,.35))",
+      desc: "关系容易占据你的注意力资源，不确定性会显著影响情绪与效率。",
+      tips: [
+        "把“对方的回应”与“我的价值”解绑：回应慢≠不爱你。",
+        "给自己建立一个“情绪急救包”（运动/社交/写下来/洗澡）。",
+        "用规则代替情绪：比如一天只主动一次、睡前不复盘聊天。"
+      ]
+    },
+    {
+      min: 75, max: 100,
+      name: "沉浸型（高恋爱脑）",
+      color: "linear-gradient(90deg, rgba(255,92,122,.35), rgba(35,213,171,.20))",
+      desc: "你可能很难把注意力从关系里抽出来，容易迎合、内耗、害怕失去。",
+      tips: [
+        "优先恢复生活结构：睡眠、工作、社交，是“防沉没”的底盘。",
+        "练习边界句：‘我愿意…但我不能…’",
+        "如果长期痛苦或影响生活，建议寻求专业支持（咨询/心理辅导）。"
+      ]
+    }
+  ];
+
+  const qs = QUESTIONS.map((q, idx) => ({...q, id: idx}));
+  let state = {
+    step: 0,           // 0..qs.length, 末页为结果
+    answers: Array(qs.length).fill(null), // 每题选项索引
+  };
+
+  const $app = document.getElementById("app");
+  const $toast = document.getElementById("toast");
+
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+  function percent(){
+    return Math.round((state.step / qs.length) * 100);
+  }
+  function toast(msg){
+    $toast.textContent = msg;
+    $toast.classList.add("show");
+    setTimeout(()=> $toast.classList.remove("show"), 1200);
+  }
+
+  function calcScore(){
+    let raw = 0;
+    for (let i = 0; i < qs.length; i++){
+      const a = state.answers[i];
+      if (a == null) continue;
+      raw += qs[i].options[a].score;
+    }
+    const maxRaw = qs.length * 3;
+    const score100 = Math.round((raw / maxRaw) * 100);
+    return { raw, maxRaw, score100 };
+  }
+
+  function getLevel(score100){
+    return LEVELS.find(l => score100 >= l.min && score100 <= l.max) || LEVELS[0];
+  }
+
+  function allAnswered(){
+    return state.answers.every(a => a != null);
+  }
+
+  function copyResult(){
+    const {score100} = calcScore();
+    const level = getLevel(score100);
+    const text =
+`我的恋爱脑指数：${score100}/100
+类型：${level.name}
+（来自：恋爱脑指数测试）`;
+    navigator.clipboard?.writeText(text).then(() => toast("结果已复制")).catch(()=> toast("复制失败：请手动复制"));
+  }
+
+  function reset(){
+    state = { step: 0, answers: Array(qs.length).fill(null) };
+    render();
+    toast("已重置");
+  }
+
+  function renderTopbar(){
+    const p = clamp((state.step / qs.length) * 100, 0, 100);
+    return `
+      <div class="topbar">
+        <div class="progress" aria-label="progress"><div style="width:${p}%;"></div></div>
+        <div class="counter">${Math.min(state.step+1, qs.length)}/${qs.length}${state.step>=qs.length ? "（结果）" : ""}</div>
+      </div>
+    `;
+  }
+
+  function renderQuestion(){
+    const q = qs[state.step];
+    const selected = state.answers[state.step];
+
+    const opts = q.options.map((o, i) => {
+      const sel = (selected === i) ? "selected" : "";
+      return `
+        <div class="opt ${sel}" role="button" tabindex="0" data-opt="${i}">
+          <div class="radio" aria-hidden="true"></div>
+          <div class="text">
+            <div class="label">${o.label}</div>
+            <div class="hint">${o.hint}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const canNext = selected != null;
+
+    return `
+      ${renderTopbar()}
+      <div class="content">
+        <p class="qdesc">第 ${state.step+1} 题 · ${q.desc}</p>
+        <h2 class="qtitle">${q.title}</h2>
+        <div class="options" id="options">${opts}</div>
+      </div>
+      <div class="actions">
+        <button id="prev" ${state.step===0 ? "disabled" : ""}>← 上一题</button>
+        <p class="small">提示：本测试仅供娱乐与自我觉察，不作为任何专业诊断。</p>
+        <button class="primary" id="next" ${canNext ? "" : "disabled"}>${state.step===qs.length-1 ? "看结果 →" : "下一题 →"}</button>
+      </div>
+    `;
+  }
+
+  function renderResult(){
+    const {raw, maxRaw, score100} = calcScore();
+    const level = getLevel(score100);
+
+    const answeredCount = state.answers.filter(x=>x!=null).length;
+    const notDone = answeredCount !== qs.length;
+
+    const detailList = qs.map((q, idx) => {
+      const a = state.answers[idx];
+      const text = (a==null) ? "未作答" : q.options[a].label;
+      return `<li><span style="color:#cfd6e6">${idx+1}. ${q.title}</span><br/><span style="color:var(--muted)">${text}</span></li>`;
+    }).join("");
+
+    return `
+      ${renderTopbar()}
+      <div class="content">
+        <div class="resultBox">
+          <div class="scoreRow">
+            <div class="scoreCard">
+              <span class="badge">🎯 恋爱脑指数</span>
+              <div class="bigScore">${score100}<span style="font-size:16px;color:var(--muted)"> / 100</span></div>
+              <div class="badge" style="margin-top:8px; background:${level.color}; color:var(--text); border-color:rgba(255,255,255,.10)">
+                ${level.name}
+              </div>
+              <p class="qdesc" style="margin-top:10px">${level.desc}</p>
+              <p class="qdesc">原始分：${raw}/${maxRaw}${notDone ? `（你仅回答了 ${answeredCount}/${qs.length} 题，建议补全更准确）` : ""}</p>
+              <div class="linkRow">
+                <button class="primary" id="copy">复制结果</button>
+                <button id="review">查看我的答案</button>
+              </div>
+            </div>
+
+            <div class="tips">
+              <h3>🔧 你可以立刻做的 3 件小事</h3>
+              <ul>
+                ${level.tips.slice(0,3).map(t=>`<li>${t}</li>`).join("")}
+              </ul>
+              <div class="footerNote">
+                如果你想把它做成“可分享链接/带题库后台/统计数据面板”，告诉我你准备用 <a class="inline" href="#" onclick="return false;">Vercel</a> 还是 <a class="inline" href="#" onclick="return false;">GitHub Pages</a>，我可以把结构升级成多页面+数据存储版。
+              </div>
+            </div>
+          </div>
+
+          <details id="details" style="border:1px solid var(--border); border-radius:16px; padding:14px; background:rgba(255,255,255,.03)">
+            <summary style="cursor:pointer; color:#cfd6e6; font-weight:700">📌 查看我的答案（展开）</summary>
+            <ol style="margin:10px 0 0; padding-left:18px; line-height:1.7">${detailList}</ol>
+          </details>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="back">← 回到题目</button>
+        <p class="small">隐私：不采集个人信息；不保存到服务器；刷新页面会清空。</p>
+        <button class="danger" id="reset">重新开始</button>
+      </div>
+    `;
+  }
+
+  function render(){
+    const isResult = state.step >= qs.length;
+    $app.innerHTML = isResult ? renderResult() : renderQuestion();
+
+    if (!isResult){
+      // option selection
+      const opts = $app.querySelectorAll(".opt");
+      opts.forEach(el => {
+        const choose = () => {
+          const i = Number(el.dataset.opt);
+          state.answers[state.step] = i;
+          render(); // re-render to enable Next
+        };
+        el.addEventListener("click", choose);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); }
+        });
+      });
+
+      $app.querySelector("#prev")?.addEventListener("click", () => {
+        state.step = Math.max(0, state.step - 1);
+        render();
+      });
+      $app.querySelector("#next")?.addEventListener("click", () => {
+        if (state.answers[state.step] == null) return;
+        state.step = state.step + 1;
+        if (state.step > qs.length) state.step = qs.length;
+        render();
+      });
+    } else {
+      $app.querySelector("#copy")?.addEventListener("click", copyResult);
+      $app.querySelector("#reset")?.addEventListener("click", reset);
+      $app.querySelector("#back")?.addEventListener("click", () => {
+        // 回到最后一题便于补答
+        state.step = qs.length - 1;
+        render();
+      });
+      $app.querySelector("#review")?.addEventListener("click", () => {
+        const d = $app.querySelector("#details");
+        d.open = true;
+        d.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
